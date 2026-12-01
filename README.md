@@ -1,17 +1,19 @@
 # STEM Myanmar — Offline-first learning platform
 
-This repository contains an early Flask/SQLite prototype for the MGT590 action-research project. It is not pilot-ready. The Grade 9 lessons and Myanmar content are drafts; no site permission, educator review, consent process, or classroom device validation is evidenced. Do not use it for recruitment or a live learner pilot until every gate in [the readiness checklist](docs/PILOT_READINESS_CHECKLIST.md) is complete.
+This repository contains an early Flask/SQLite prototype for the MGT590 action-research project. It is not pilot-ready. The Grade 10–11 curriculum mappings and Myanmar learning content are under development and require textbook and teacher verification; no site permission, educator review, consent process, or classroom device validation is evidenced. Do not use it for recruitment or a live learner pilot until every gate in [the readiness checklist](docs/PILOT_READINESS_CHECKLIST.md) is complete.
 
 ## Current prototype
 
 - Learner homepage: `/` (port 5001 by default)
+- Five STEM project pathways: `/projects/smart-water-guardians`, `/projects/smart-irrigation-system`, `/projects/earthquake-resistant-building`, `/projects/electricity-detective`, `/projects/waste-to-energy-challenge`
+- Separate Grade 11 ARP pilot unit: `/projects/gas-lab-challenge`
 - Water calculator: `/tools/water-calculator`
 - Staff sign-in: `/login`
 - Research dashboard: `/research` (staff session required)
 - Pilot readiness status: `/pilot-readiness` (staff session required; all gates open)
 - Kolibri: separate local service, commonly port 8080
 
-The platform binds to `127.0.0.1` by default. For a controlled classroom LAN, configure `ARP_HOST` to the host interface address and firewall access to the trusted classroom network. Learners should use only the homepage and learner activities. Staff routes contain research functions and require sign-in.
+The platform scope is Grade 10 and Grade 11. The product goal is a complete five-project library (Smart Water Guardians, Smart Irrigation System, Earthquake-Resistant Building, Electricity Detective, and Waste-to-Energy Challenge). The separate two-cohort ARP pilot is limited to Grade 10 Smart Water Guardians and Grade 11 Gas Lab Challenge, subject to curriculum verification and readiness approval. The platform binds to `127.0.0.1` by default. For a controlled classroom LAN, configure `ARP_HOST` to the host interface address and firewall access to the trusted classroom network. Learners should use only the homepage and learner activities. Staff routes contain research functions and require sign-in.
 
 ## Start
 
