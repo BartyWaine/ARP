@@ -1,0 +1,17 @@
+{
+  "platform": "STEM Myanmar",
+  "grades": [10, 11],
+  "library_size": 5,
+  "projects": [
+    {"id":"G10-WATER","title":"Smart Water Guardians","grade":10,"pilot_focus":true,"status":"draft","verification":"Final textbook and teacher verification required"},
+    {"id":"G11-GAS","title":"Gas Lab Challenge","grade":11,"pilot_focus":true,"status":"draft","verification":"Final textbook and teacher verification required"},
+    {"id":"PROJECT-03","title":null,"grade":null,"pilot_focus":false,"status":"awaiting-curriculum-mapping"},
+    {"id":"PROJECT-04","title":null,"grade":null,"pilot_focus":false,"status":"awaiting-curriculum-mapping"},
+    {"id":"PROJECT-05","title":null,"grade":null,"pilot_focus":false,"status":"awaiting-curriculum-mapping"}
+  ],
+  "pilot": {
+    "cohorts": 2,
+    "units": ["G10-WATER", "G11-GAS"],
+    "approval": "not-authorised-until-all-readiness-gates-complete"
+  }
+}
