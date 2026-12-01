@@ -9,7 +9,7 @@
 <section class="panel warning"><strong>Curriculum alignment notice</strong><p class="small" id="curriculum"></p></section>
 <section class="panel"><div class="grid"><div><div class="eyebrow">Quest progress</div><h2><span id="done">0</span> / <span id="total">0</span> missions complete</h2><div class="progress"><span id="bar"></span></div></div><div><div class="eyebrow">Experience</div><h2 id="xp">0 XP</h2><p class="muted small">Demo progress is stored in this browser only.</p></div></div></section>
 <section><div class="eyebrow">Learning missions</div><h2>Explore • Investigate • Design • Explain</h2><div id="missions"></div></section>
-<section class="panel"><h2>Digital learning tools</h2><ul id="tools"></ul><h2>Safety and responsible practice</h2><ul id="safety"></ul></section>
+<section class="panel"><h2>Resources for this project</h2><p class="muted small">Resources are listed separately for each project. Links appear only after the exact source has been checked and added.</p><div id="resources"></div><h2>Digital learning tools</h2><ul id="tools"></ul><h2>Safety and responsible practice</h2><ul id="safety"></ul></section>
 <section class="panel"><h2>How your work will be assessed</h2><ul id="assessment"></ul><p class="muted small">Teacher review and verified Myanmar textbook references must be added before classroom delivery.</p><button class="btn" id="reset">Reset this project demo</button></section>
 </main>
 <script>
@@ -26,6 +26,20 @@ const missions=el('missions');
 PROJECT.missions.forEach((m,i)=>{const article=document.createElement('article');article.className='mission';const h=document.createElement('h3');h.textContent=m.title;const obj=document.createElement('p');obj.textContent=m.objective;const ul=document.createElement('ul');m.steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;ul.append(li)});const ev=document.createElement('p');ev.className='small muted';ev.textContent='Evidence: '+m.evidence;const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[i];cb.addEventListener('change',()=>{state[i]=cb.checked;save()});label.append(cb,document.createTextNode(' Mark mission complete'));const reward=document.createElement('p');reward.className='xp';reward.textContent='Reward: '+m.xp+' XP';article.append(h,obj,ul,ev,label,reward);missions.append(article)});
 function fillList(id,items){const ul=el(id);items.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)})}
 fillList('tools',PROJECT.tools);fillList('safety',PROJECT.safety);fillList('assessment',PROJECT.assessment);
+const resourceBox=el('resources');
+(PROJECT.resources||[]).forEach(resource=>{
+ const row=document.createElement('div');row.className='mission';
+ const heading=document.createElement('strong');heading.textContent=resource.title||resource.type;
+ const detail=document.createElement('p');detail.className='small muted';detail.textContent=resource.description||'';
+ row.append(heading,detail);
+ const validDestination=typeof resource.destination==='string' && /^(https?:\\/\\/|\\/)/.test(resource.destination);
+ if(validDestination){
+   const link=document.createElement('a');link.href=resource.destination;link.textContent='Open resource →';link.className='back';link.target=resource.destination.startsWith('/')?'_self':'_blank';if(link.target==='_blank')link.rel='noopener noreferrer';row.append(link);
+ }else{
+   const status=document.createElement('span');status.className='pill';status.textContent='Resource link awaiting verification';row.append(status);
+ }
+ resourceBox.append(row);
+});
 function save(){localStorage.setItem(key,JSON.stringify(state));const count=PROJECT.missions.filter((m,i)=>state[i]).length;const points=PROJECT.missions.reduce((s,m,i)=>s+(state[i]?m.xp:0),0);el('done').textContent=count;el('xp').textContent=points+' XP';el('bar').style.width=(count/PROJECT.missions.length*100)+'%'}
 el('reset').addEventListener('click',()=>{state={};save();location.reload()});save();
 </script></body></html>
