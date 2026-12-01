@@ -38,4 +38,4 @@ The dashboard still contains a legacy rubric and an unsynchronized localStorage 
 
 ## Validation
 
-Run `python -m pytest -q` for the current access-control checks and `python scripts/check_remote_urls.py` for the offline calculator URL scan. These checks do not establish offline operation on real learner devices, complete API correctness, accessibility, or pilot readiness.
+Run `python scripts/validate_stem_catalogue.py` to validate the five-project catalogue offline. Run `python -m pytest -q` for the current access-control checks and `python scripts/check_remote_urls.py` for the offline calculator URL scan. These checks do not establish offline operation on real learner devices, complete API correctness, accessibility, or pilot readiness.
