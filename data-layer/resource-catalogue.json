@@ -1,0 +1,390 @@
+{
+  "version": "1.0",
+  "policy": "Each project has independent resource destinations. Telegram is not a default or sole resource destination. Add only verified direct links or local Kolibri content identifiers.",
+  "projects": {
+    "smart-water-guardians": {
+      "resources": [
+        {
+          "type": "textbook",
+          "title": "Myanmar textbook and verified chapter reference",
+          "description": "Official textbook PDF or page reference",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "kolibri",
+          "title": "Kolibri lesson",
+          "description": "Local Kolibri channel or content item",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "interactive",
+          "title": "Interactive activity",
+          "description": "GeoGebra or other appropriate interactive activity",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "simulation",
+          "title": "Science simulation",
+          "description": "PhET or another suitable simulation",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "learner",
+          "title": "Learner worksheet and answer guide",
+          "description": "Locally stored PDF/HTML/ODT",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "facilitator",
+          "title": "Teacher and facilitator resources",
+          "description": "Lesson plan, rubric and facilitator notes",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        }
+      ]
+    },
+    "smart-irrigation-system": {
+      "resources": [
+        {
+          "type": "textbook",
+          "title": "Myanmar textbook and verified chapter reference",
+          "description": "Official textbook PDF or page reference",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "kolibri",
+          "title": "Kolibri lesson",
+          "description": "Local Kolibri channel or content item",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "interactive",
+          "title": "Interactive activity",
+          "description": "GeoGebra or other appropriate interactive activity",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "simulation",
+          "title": "Science simulation",
+          "description": "PhET or another suitable simulation",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "learner",
+          "title": "Learner worksheet and answer guide",
+          "description": "Locally stored PDF/HTML/ODT",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "facilitator",
+          "title": "Teacher and facilitator resources",
+          "description": "Lesson plan, rubric and facilitator notes",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        }
+      ]
+    },
+    "earthquake-resistant-building": {
+      "resources": [
+        {
+          "type": "textbook",
+          "title": "Myanmar textbook and verified chapter reference",
+          "description": "Official textbook PDF or page reference",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "kolibri",
+          "title": "Kolibri lesson",
+          "description": "Local Kolibri channel or content item",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "interactive",
+          "title": "Interactive activity",
+          "description": "GeoGebra or other appropriate interactive activity",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "simulation",
+          "title": "Science simulation",
+          "description": "PhET or another suitable simulation",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "learner",
+          "title": "Learner worksheet and answer guide",
+          "description": "Locally stored PDF/HTML/ODT",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "facilitator",
+          "title": "Teacher and facilitator resources",
+          "description": "Lesson plan, rubric and facilitator notes",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        }
+      ]
+    },
+    "electricity-detective": {
+      "resources": [
+        {
+          "type": "textbook",
+          "title": "Myanmar textbook and verified chapter reference",
+          "description": "Official textbook PDF or page reference",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "kolibri",
+          "title": "Kolibri lesson",
+          "description": "Local Kolibri channel or content item",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "interactive",
+          "title": "Interactive activity",
+          "description": "GeoGebra or other appropriate interactive activity",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "simulation",
+          "title": "Science simulation",
+          "description": "PhET or another suitable simulation",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "learner",
+          "title": "Learner worksheet and answer guide",
+          "description": "Locally stored PDF/HTML/ODT",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "facilitator",
+          "title": "Teacher and facilitator resources",
+          "description": "Lesson plan, rubric and facilitator notes",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        }
+      ]
+    },
+    "waste-to-energy-challenge": {
+      "resources": [
+        {
+          "type": "textbook",
+          "title": "Myanmar textbook and verified chapter reference",
+          "description": "Official textbook PDF or page reference",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "kolibri",
+          "title": "Kolibri lesson",
+          "description": "Local Kolibri channel or content item",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "interactive",
+          "title": "Interactive activity",
+          "description": "GeoGebra or other appropriate interactive activity",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "simulation",
+          "title": "Science simulation",
+          "description": "PhET or another suitable simulation",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "learner",
+          "title": "Learner worksheet and answer guide",
+          "description": "Locally stored PDF/HTML/ODT",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "facilitator",
+          "title": "Teacher and facilitator resources",
+          "description": "Lesson plan, rubric and facilitator notes",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        }
+      ]
+    },
+    "gas-lab-challenge": {
+      "resources": [
+        {
+          "type": "textbook",
+          "title": "Myanmar textbook and verified chapter reference",
+          "description": "Official textbook PDF or page reference",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "kolibri",
+          "title": "Kolibri lesson",
+          "description": "Local Kolibri channel or content item",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "interactive",
+          "title": "Interactive activity",
+          "description": "GeoGebra or other appropriate interactive activity",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "simulation",
+          "title": "Science simulation",
+          "description": "PhET or another suitable simulation",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "learner",
+          "title": "Learner worksheet and answer guide",
+          "description": "Locally stored PDF/HTML/ODT",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        },
+        {
+          "type": "facilitator",
+          "title": "Teacher and facilitator resources",
+          "description": "Lesson plan, rubric and facilitator notes",
+          "destination": null,
+          "destination_type": null,
+          "status": "pending-verification",
+          "offline_ready": false,
+          "verification_note": "Add the exact resource URL or local Kolibri content identifier after checking availability, curriculum relevance, permissions and offline behaviour."
+        }
+      ]
+    }
+  }
+}
