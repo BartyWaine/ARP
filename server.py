@@ -28,10 +28,11 @@ import secrets
 import hmac
 import time
 import re
+import json
 from collections import defaultdict, deque
 from functools import wraps
 from datetime import datetime, timezone
-from flask import Flask, request, jsonify, send_file, Response, session, redirect, url_for
+from flask import Flask, request, jsonify, send_file, Response, session, redirect, url_for, render_template_string
 import config
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -637,10 +638,24 @@ def research_dashboard():
 
 @app.route("/pilot-readiness")
 def pilot_readiness():
-    gates = ["Site permission and required approvals recorded", "Consent and assent process ready", "Grade 9 syllabus and textbooks verified with site teachers", "Myanmar translations reviewed by a teacher", "Third-party tools permission, curriculum fit, device compatibility and offline availability checked", "Technical validation sequence passed on every pilot device configuration", "Facilitator dry run completed", "Backup and restore tested"]
+    gates = ["Site permission and required approvals recorded", "Consent and assent process ready", "Grade 10–11 curriculum and textbook chapter mapping verified with site teachers", "Myanmar translations reviewed by a teacher", "Third-party tools permission, curriculum fit, device compatibility and offline availability checked", "Technical validation sequence passed on every pilot device configuration", "Facilitator dry run completed", "Backup and restore tested"]
     rows = "".join(f"<li><strong>OPEN</strong> — {gate}</li>" for gate in gates)
     return "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Pilot readiness</title><main style='max-width:48rem;margin:2rem auto;font:16px system-ui'><h1>Pilot readiness</h1><p>Draft platform. Pilot is not authorised. No gate completion is recorded in this prototype.</p><ol>" + rows + "</ol><p>Only a researcher may record a gate after documentary evidence is reviewed. Do not recruit or run a learner pilot until all gates are complete.</p></main></html>"
 
+
+@app.route("/projects/<project_id>")
+def learner_project(project_id):
+    """Serve a whitelisted learner project using the shared project template."""
+    catalogue_path = os.path.join(BASE_DIR, "data-layer", "stem-projects.json")
+    with open(catalogue_path, "r", encoding="utf-8") as source:
+        catalogue = json.load(source)
+    project = next((item for item in catalogue.get("projects", []) if item.get("id") == project_id), None)
+    if project is None:
+        return "Project not found", 404
+    template_path = os.path.join(DASHBOARD_DIR, "project-learning.html")
+    with open(template_path, "r", encoding="utf-8") as source:
+        template = source.read()
+    return render_template_string(template, project=project)
 
 @app.route("/tools/water-calculator")
 def water_calculator():
