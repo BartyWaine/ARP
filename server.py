@@ -649,7 +649,7 @@ def learner_project(project_id):
     catalogue_path = os.path.join(BASE_DIR, "data-layer", "stem-projects.json")
     with open(catalogue_path, "r", encoding="utf-8") as source:
         catalogue = json.load(source)
-    project = next((item for item in catalogue.get("projects", []) if item.get("id") == project_id), None)
+    project = next((item for item in catalogue.get("projects", []) + catalogue.get("pilot_units", []) if item.get("id") == project_id), None)
     if project is None:
         return "Project not found", 404
     template_path = os.path.join(DASHBOARD_DIR, "project-learning.html")
