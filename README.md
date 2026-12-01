@@ -28,6 +28,14 @@ Configure `ARP_SECRET_KEY` and at least one staff role password before use. Supp
 
 The existing database at `data-layer/arp.db` is preserved. Startup does not currently migrate an existing database. Do not delete or replace it. A clean offline installation bundle, stop script, Linux launcher, and backup/restore automation have not yet been delivered.
 
+## Project resources
+
+Each of the five project pages and the separate Gas Lab Challenge pilot unit has its own resource catalogue. Resource types include verified textbook references, Kolibri content, interactive activities, simulations, learner worksheets and facilitator materials. A resource link is shown only after its exact destination has been checked. Telegram is not used as a single destination for the platform's resources. See [resource linking and facilitator login](docs/RESOURCE_LINKING_AND_FACILITATOR_LOGIN.md).
+
+## Facilitator login
+
+There is no default facilitator password. On first setup, run `python scripts/setup_facilitator_login.py`, choose a password of at least 12 characters, restart the application, then sign in at `/login` with the **facilitator** role. The password and generated secret are stored in the local ignored `.env` file, not in GitHub. See the [setup instructions](docs/RESOURCE_LINKING_AND_FACILITATOR_LOGIN.md).
+
 ## Kolibri
 
 Kolibri runs separately. The repository includes draft ZIP packages, but they have not been validated on pilot devices. Uploading/publishing a Kolibri Studio channel requires internet during preparation; site import and classroom playback must be tested locally. Do not assume that this portal reads Kolibri completion data. See [the facilitator runbook](docs/FACILITATOR_RUNBOOK.md).
