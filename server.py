@@ -49,7 +49,7 @@ _login_attempts = defaultdict(deque)
 def protect_staff_routes():
     if os.environ.get("ARP_MODE", "development") == "pilot" and not os.environ.get("ARP_SECRET_KEY"):
         return jsonify({"error": "ARP_SECRET_KEY must be configured in pilot mode"}), 503
-    if request.path == "/login" or request.path == "/logout" or request.path in ("/", "/tools/water-calculator") or request.path.startswith("/assets/"):
+    if request.path == "/login" or request.path == "/logout" or request.path in ("/", "/tools/water-calculator") or request.path.startswith("/assets/") or request.path.startswith("/projects/"):
         if request.method == "POST":
             supplied = request.form.get("csrf", "") or request.headers.get("X-CSRF-Token", "")
             if not supplied or not hmac.compare_digest(supplied, session.get("csrf_token", "")):
