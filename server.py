@@ -671,6 +671,13 @@ def learner_project(project_id):
     project = next((item for item in catalogue.get("projects", []) + catalogue.get("pilot_units", []) if item.get("id") == project_id), None)
     if project is None:
         return "Project not found", 404
+    resource_path = os.path.join(BASE_DIR, "data-layer", "resource-catalogue.json")
+    if os.path.isfile(resource_path):
+        with open(resource_path, "r", encoding="utf-8") as source:
+            resource_catalogue = json.load(source)
+        project["resources"] = resource_catalogue.get("projects", {}).get(project_id, {}).get("resources", [])
+    else:
+        project["resources"] = []
     template_path = os.path.join(DASHBOARD_DIR, "project-learning.html")
     with open(template_path, "r", encoding="utf-8") as source:
         template = source.read()
