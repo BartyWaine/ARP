@@ -1,0 +1,399 @@
+{
+  "schema_version": "1.0",
+  "platform": "STEM Myanmar",
+  "curriculum_scope": [
+    10,
+    11
+  ],
+  "curriculum_alignment_status": "Pending verification against official Myanmar Grade 10 and Grade 11 textbook/teacher-guide chapter and page references.",
+  "projects": [
+    {
+      "id": "smart-water-guardians",
+      "code": "A",
+      "title": "Smart Water Guardians",
+      "subtitle": "Design a water-smart school",
+      "pilot_unit": true,
+      "grade_suggestion": 10,
+      "grade_status": "Proposed; verify with Grade 10 textbooks and teachers",
+      "overview": "Investigate how water is used in a school or learning environment, interpret evidence and design a practical water-saving improvement.",
+      "missions": [
+        {
+          "title": "Mission 1 — Water Detectives",
+          "objective": "Identify where and how water is used in a school or home context.",
+          "steps": [
+            "List common water-use points.",
+            "Identify possible sources of water loss or waste.",
+            "Record observations without collecting personal or sensitive information."
+          ],
+          "evidence": "Water-use observation map",
+          "xp": 50
+        },
+        {
+          "title": "Mission 2 — Measure and Model",
+          "objective": "Use measurements or clearly labelled estimates to represent water use.",
+          "steps": [
+            "Choose a simple observation period.",
+            "Record quantities with units and note whether values are measured or estimated.",
+            "Calculate totals and compare categories.",
+            "Create a clear table or graph using GeoGebra or a spreadsheet."
+          ],
+          "evidence": "Data table and graph",
+          "xp": 100
+        },
+        {
+          "title": "Mission 3 — Design a Water-Saving Solution",
+          "objective": "Propose a feasible intervention supported by evidence.",
+          "steps": [
+            "Choose one priority water-use issue.",
+            "Generate at least two possible solutions.",
+            "Compare practicality, cost, maintenance and expected benefit.",
+            "Use the existing water calculator only if its assumptions and units are explained."
+          ],
+          "evidence": "Annotated design proposal",
+          "xp": 150
+        },
+        {
+          "title": "Mission 4 — Test, Explain and Improve",
+          "objective": "Communicate the design and reflect on its limitations.",
+          "steps": [
+            "Present the proposed solution or a safe scale model.",
+            "Explain the evidence behind the design.",
+            "Identify what would need to be tested in a real setting.",
+            "Suggest one improvement after feedback."
+          ],
+          "evidence": "Presentation and reflection",
+          "xp": 200
+        }
+      ],
+      "tools": [
+        "Kolibri lesson and worksheet",
+        "GeoGebra or spreadsheet for tables and graphs",
+        "Existing water calculator after validation"
+      ],
+      "safety": [
+        "Do not drink experimental or collected water.",
+        "Do not alter school plumbing or water storage without adult/site permission.",
+        "Use measured data only with permission; label estimates clearly."
+      ],
+      "assessment": [
+        "Quality of observations and data",
+        "Correct use of units and calculations",
+        "Evidence-based design reasoning",
+        "Communication, reflection and teamwork"
+      ],
+      "curriculum_mapping": {
+        "status": "pending",
+        "textbook_chapters": [],
+        "teacher_verification_required": true
+      }
+    },
+    {
+      "id": "smart-irrigation-system",
+      "code": "B",
+      "title": "Smart Irrigation System",
+      "subtitle": "Plan efficient watering for plants",
+      "pilot_unit": false,
+      "grade_suggestion": null,
+      "grade_status": "Grade allocation pending textbook and teacher review",
+      "overview": "Explore how to plan an irrigation approach that supplies plants appropriately while avoiding unnecessary water use.",
+      "missions": [
+        {
+          "title": "Mission 1 — Understand the Growing Context",
+          "objective": "Describe the plant-growing context and the need for water.",
+          "steps": [
+            "Choose a locally appropriate plant or garden scenario.",
+            "Identify factors that affect watering needs.",
+            "Separate observed facts from assumptions."
+          ],
+          "evidence": "Plant and context profile",
+          "xp": 50
+        },
+        {
+          "title": "Mission 2 — Plan Water Delivery",
+          "objective": "Compare possible ways of delivering water.",
+          "steps": [
+            "Sketch a simple irrigation layout.",
+            "Estimate or measure container volumes and delivery intervals.",
+            "Compare manual watering and a simple drip concept."
+          ],
+          "evidence": "Irrigation plan and calculations",
+          "xp": 100
+        },
+        {
+          "title": "Mission 3 — Build a Safe Model",
+          "objective": "Create a small, low-risk model of controlled water delivery.",
+          "steps": [
+            "Use clean reused containers and adult-approved materials.",
+            "Build a gravity-fed demonstration model without electrical mains.",
+            "Observe leakage and consistency using a collection tray."
+          ],
+          "evidence": "Model and observation table",
+          "xp": 150
+        },
+        {
+          "title": "Mission 4 — Improve Efficiency",
+          "objective": "Use evidence to improve the design.",
+          "steps": [
+            "Compare water delivered across trials.",
+            "Identify losses or uneven delivery.",
+            "Modify the model and explain the improvement."
+          ],
+          "evidence": "Improved design and reflection",
+          "xp": 200
+        }
+      ],
+      "tools": [
+        "Kolibri project guide",
+        "GeoGebra or spreadsheet for volume/time graphs",
+        "Optional low-voltage sensor demonstration only with teacher supervision"
+      ],
+      "safety": [
+        "Use clean water only.",
+        "Keep water away from mains electricity and electronic devices.",
+        "Obtain permission before watering school grounds or using plants."
+      ],
+      "assessment": [
+        "Context understanding",
+        "Measurement and graph interpretation",
+        "Quality and safety of prototype",
+        "Evidence-based iteration"
+      ],
+      "curriculum_mapping": {
+        "status": "pending",
+        "textbook_chapters": [],
+        "teacher_verification_required": true
+      }
+    },
+    {
+      "id": "earthquake-resistant-building",
+      "code": "C",
+      "title": "Earthquake-Resistant Building",
+      "subtitle": "Design a more stable model structure",
+      "pilot_unit": false,
+      "grade_suggestion": null,
+      "grade_status": "Grade allocation pending textbook and teacher review",
+      "overview": "Investigate how structural shape, bracing, base design and material choices affect the stability of a small model building.",
+      "missions": [
+        {
+          "title": "Mission 1 — Explore Structural Ideas",
+          "objective": "Identify features that may influence model stability.",
+          "steps": [
+            "Observe examples of simple structures.",
+            "Sketch a model building and label its main parts.",
+            "Predict which design features may improve stability."
+          ],
+          "evidence": "Annotated structure sketch",
+          "xp": 50
+        },
+        {
+          "title": "Mission 2 — Plan and Predict",
+          "objective": "Develop a testable design plan.",
+          "steps": [
+            "Choose safe, lightweight model materials.",
+            "Set a consistent model height and base size for comparisons.",
+            "Write a prediction about bracing or base geometry."
+          ],
+          "evidence": "Design plan and prediction",
+          "xp": 100
+        },
+        {
+          "title": "Mission 3 — Build and Compare",
+          "objective": "Construct and compare models under controlled, gentle testing.",
+          "steps": [
+            "Build a small model with teacher-approved materials.",
+            "Use a controlled manual shake platform designed by the teacher.",
+            "Record observations using the same test procedure for each model."
+          ],
+          "evidence": "Model and comparison table",
+          "xp": 150
+        },
+        {
+          "title": "Mission 4 — Improve and Communicate",
+          "objective": "Use test observations to improve the model.",
+          "steps": [
+            "Identify the weakest feature observed.",
+            "Modify one design feature at a time.",
+            "Explain what the model test can and cannot tell us about real buildings."
+          ],
+          "evidence": "Revised model and explanation",
+          "xp": 200
+        }
+      ],
+      "tools": [
+        "Kolibri design brief",
+        "GeoGebra for measurement and comparison graphs",
+        "Optional offline structural simulation only after teacher and device review"
+      ],
+      "safety": [
+        "This is a classroom model activity, not a real earthquake safety certification.",
+        "Do not conduct shaking tests on people, furniture or real buildings.",
+        "Use lightweight materials and teacher-supervised testing."
+      ],
+      "assessment": [
+        "Fairness of comparison",
+        "Use of evidence",
+        "Design iteration",
+        "Recognition of model limitations"
+      ],
+      "curriculum_mapping": {
+        "status": "pending",
+        "textbook_chapters": [],
+        "teacher_verification_required": true
+      }
+    },
+    {
+      "id": "electricity-detective",
+      "code": "D",
+      "title": "Electricity Detective",
+      "subtitle": "Investigate circuits and energy use",
+      "pilot_unit": false,
+      "grade_suggestion": null,
+      "grade_status": "Grade allocation pending textbook and teacher review",
+      "overview": "Explore simple low-voltage circuits and investigate how circuit components and usage choices relate to electrical energy.",
+      "missions": [
+        {
+          "title": "Mission 1 — Circuit Explorer",
+          "objective": "Identify basic components and their roles.",
+          "steps": [
+            "Label a cell, connecting wires, switch and lamp in a simple circuit diagram.",
+            "Predict what happens when the switch opens or closes.",
+            "Review safe low-voltage circuit rules."
+          ],
+          "evidence": "Annotated circuit diagram",
+          "xp": 50
+        },
+        {
+          "title": "Mission 2 — Simulate and Observe",
+          "objective": "Investigate circuit behaviour using a simulation.",
+          "steps": [
+            "Open a teacher-approved offline circuit simulation such as PhET Circuit Construction Kit if available.",
+            "Build a simple series circuit in the simulation.",
+            "Change one component or connection at a time and record observations."
+          ],
+          "evidence": "Simulation investigation sheet",
+          "xp": 100
+        },
+        {
+          "title": "Mission 3 — Energy Detective",
+          "objective": "Examine everyday electricity-use choices.",
+          "steps": [
+            "Choose a fictional or teacher-provided appliance-use scenario.",
+            "Read power and time values from the supplied scenario.",
+            "Calculate energy use using the formula taught in the verified textbook lesson."
+          ],
+          "evidence": "Worked calculation and comparison",
+          "xp": 150
+        },
+        {
+          "title": "Mission 4 — Efficiency Proposal",
+          "objective": "Recommend a practical way to reduce unnecessary energy use.",
+          "steps": [
+            "Identify an avoidable use pattern.",
+            "Compare two possible changes.",
+            "Explain the expected benefit and any assumptions."
+          ],
+          "evidence": "Energy-efficiency proposal",
+          "xp": 200
+        }
+      ],
+      "tools": [
+        "Kolibri lesson and worksheet",
+        "PhET Circuit Construction Kit offline package if validated",
+        "GeoGebra or spreadsheet for data display"
+      ],
+      "safety": [
+        "Use simulations or teacher-approved extra-low-voltage kits only.",
+        "Never connect learner-built circuits to household mains electricity.",
+        "Stop if a component heats, leaks or is damaged."
+      ],
+      "assessment": [
+        "Circuit reasoning",
+        "Accurate use of supplied data and formula",
+        "Safe working practice",
+        "Quality of efficiency recommendation"
+      ],
+      "curriculum_mapping": {
+        "status": "pending",
+        "textbook_chapters": [],
+        "teacher_verification_required": true
+      }
+    },
+    {
+      "id": "waste-to-energy-challenge",
+      "code": "E",
+      "title": "Waste-to-Energy Challenge",
+      "subtitle": "Explore responsible resource recovery",
+      "pilot_unit": false,
+      "grade_suggestion": null,
+      "grade_status": "Grade allocation pending textbook and teacher review",
+      "overview": "Investigate how organic waste and energy recovery are discussed in science and engineering, and develop a safe conceptual solution for reducing waste.",
+      "missions": [
+        {
+          "title": "Mission 1 — Waste Audit",
+          "objective": "Classify a sample or fictional set of waste items.",
+          "steps": [
+            "Use a teacher-provided list or clean sample images.",
+            "Classify materials by type and possible reuse route.",
+            "Avoid handling unknown or contaminated waste."
+          ],
+          "evidence": "Waste classification chart",
+          "xp": 50
+        },
+        {
+          "title": "Mission 2 — Understand Energy Pathways",
+          "objective": "Compare possible resource-recovery pathways at a conceptual level.",
+          "steps": [
+            "Research teacher-approved examples of composting and biogas systems.",
+            "Identify inputs, useful outputs and by-products.",
+            "Distinguish composting from energy production."
+          ],
+          "evidence": "Process comparison diagram",
+          "xp": 100
+        },
+        {
+          "title": "Mission 3 — Design a Safe Concept",
+          "objective": "Propose a safe model or process diagram.",
+          "steps": [
+            "Choose a school or community waste scenario.",
+            "Draw a process flow diagram.",
+            "Identify where energy recovery might occur and what controls are needed."
+          ],
+          "evidence": "Annotated process design",
+          "xp": 150
+        },
+        {
+          "title": "Mission 4 — Evaluate Impact",
+          "objective": "Evaluate feasibility and environmental considerations.",
+          "steps": [
+            "Compare benefits, limitations and maintenance needs.",
+            "Identify safety, hygiene and emissions considerations.",
+            "Present a realistic recommendation for the selected context."
+          ],
+          "evidence": "Evaluation and presentation",
+          "xp": 200
+        }
+      ],
+      "tools": [
+        "Kolibri project guide",
+        "Spreadsheet or GeoGebra for waste-category data",
+        "Teacher-approved videos or diagrams stored offline"
+      ],
+      "safety": [
+        "Do not produce or store biogas as a learner activity.",
+        "Do not ignite gases or conduct fermentation pressure experiments.",
+        "Use clean images or safe teacher-prepared data; do not handle hazardous waste."
+      ],
+      "assessment": [
+        "Accurate classification",
+        "Understanding of process inputs and outputs",
+        "Safety and environmental reasoning",
+        "Feasibility of recommendation"
+      ],
+      "curriculum_mapping": {
+        "status": "pending",
+        "textbook_chapters": [],
+        "teacher_verification_required": true
+      }
+    }
+  ]
+}
