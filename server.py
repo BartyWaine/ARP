@@ -29,6 +29,25 @@ import hmac
 import time
 import re
 import json
+
+# Load local secrets from .env when present. Real environment variables take precedence.
+def load_local_env():
+    env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    if not os.path.isfile(env_path):
+        return
+    with open(env_path, "r", encoding="utf-8") as env_file:
+        for raw_line in env_file:
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+
+load_local_env()
+
 from collections import defaultdict, deque
 from functools import wraps
 from datetime import datetime, timezone
