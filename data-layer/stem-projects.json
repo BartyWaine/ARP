@@ -395,5 +395,84 @@
         "teacher_verification_required": true
       }
     }
+  ],
+  "pilot_units": [
+    {
+      "id": "gas-lab-challenge",
+      "code": "PILOT-2",
+      "title": "Gas Lab Challenge",
+      "subtitle": "Investigate the behaviour of gases",
+      "pilot_unit": true,
+      "grade_suggestion": 11,
+      "grade_status": "Proposed Grade 11 Chemistry pilot unit; exact chapter/page references and learning outcomes must be verified against the uploaded Myanmar textbook and teacher guide.",
+      "overview": "Investigate how gas behaviour changes when conditions such as pressure, volume and temperature change. Use safe digital models, evidence tables and mathematical representations to explain observations.",
+      "missions": [
+        {
+          "title": "Mission 1 — Predict the Particles",
+          "objective": "Use a particle model to predict how changing a gas condition may affect its behaviour.",
+          "steps": [
+            "Review the verified Grade 11 Chemistry lesson on gas behaviour.",
+            "Draw or describe a simple particle model.",
+            "Write a prediction before using a simulation."
+          ],
+          "evidence": "Prediction and particle-model explanation",
+          "xp": 50
+        },
+        {
+          "title": "Mission 2 — Virtual Gas Investigation",
+          "objective": "Explore gas behaviour through a teacher-approved simulation.",
+          "steps": [
+            "Open the selected PhET gas simulation after offline availability is tested.",
+            "Change one variable at a time and keep other conditions controlled.",
+            "Record observations and simulation settings."
+          ],
+          "evidence": "Investigation table",
+          "xp": 100
+        },
+        {
+          "title": "Mission 3 — Graph and Explain",
+          "objective": "Represent the collected data and explain patterns.",
+          "steps": [
+            "Choose appropriate axes and units for the variables provided.",
+            "Plot the supplied or simulated data using GeoGebra.",
+            "Describe the observed relationship without extending beyond the verified lesson."
+          ],
+          "evidence": "Graph and written interpretation",
+          "xp": 150
+        },
+        {
+          "title": "Mission 4 — Apply and Communicate",
+          "objective": "Connect the model to a safe, familiar application.",
+          "steps": [
+            "Choose a teacher-approved everyday example involving gas pressure or volume.",
+            "Explain the relevant variables using the particle model and data.",
+            "State the limits of the simulation and any assumptions."
+          ],
+          "evidence": "Short investigation report or presentation",
+          "xp": 200
+        }
+      ],
+      "tools": [
+        "Kolibri lesson and bilingual investigation worksheet",
+        "PhET gas simulation only after offline package/device testing",
+        "GeoGebra for plotting data and interpreting relationships"
+      ],
+      "safety": [
+        "Do not heat, compress or puncture sealed containers.",
+        "Do not use pressurised cylinders or conduct hazardous gas experiments.",
+        "Use simulations and teacher-provided data for variable manipulation."
+      ],
+      "assessment": [
+        "Quality of prediction",
+        "Control of variables and observation records",
+        "Graph construction and interpretation",
+        "Scientific explanation and recognition of model limitations"
+      ],
+      "curriculum_mapping": {
+        "status": "pending",
+        "textbook_chapters": [],
+        "teacher_verification_required": true
+      }
+    }
   ]
 }
