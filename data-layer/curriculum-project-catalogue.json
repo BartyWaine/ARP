@@ -1,17 +1,71 @@
 {
   "platform": "STEM Myanmar",
-  "grades": [10, 11],
-  "library_size": 5,
-  "projects": [
-    {"id":"G10-WATER","title":"Smart Water Guardians","grade":10,"pilot_focus":true,"status":"draft","verification":"Final textbook and teacher verification required"},
-    {"id":"G11-GAS","title":"Gas Lab Challenge","grade":11,"pilot_focus":true,"status":"draft","verification":"Final textbook and teacher verification required"},
-    {"id":"PROJECT-03","title":null,"grade":null,"pilot_focus":false,"status":"awaiting-curriculum-mapping"},
-    {"id":"PROJECT-04","title":null,"grade":null,"pilot_focus":false,"status":"awaiting-curriculum-mapping"},
-    {"id":"PROJECT-05","title":null,"grade":null,"pilot_focus":false,"status":"awaiting-curriculum-mapping"}
+  "grades": [
+    10,
+    11
   ],
+  "platform_goal": "Develop all five named STEM projects as a complete project library. The library is a product-development goal, not a claim that all projects are part of the ARP pilot.",
+  "projects": [
+    {
+      "id": "PROJECT-A",
+      "title": "Smart Water Guardians",
+      "grade": 10,
+      "pilot_focus": true,
+      "status": "development-priority",
+      "verification": "Final Grade 10 textbook mapping and teacher review required"
+    },
+    {
+      "id": "PROJECT-B",
+      "title": "Smart Irrigation System",
+      "grade": null,
+      "pilot_focus": false,
+      "status": "full-library-development",
+      "verification": "Assign grade and map textbook concepts after curriculum review"
+    },
+    {
+      "id": "PROJECT-C",
+      "title": "Earthquake-Resistant Building",
+      "grade": null,
+      "pilot_focus": false,
+      "status": "full-library-development",
+      "verification": "Assign grade and map textbook concepts after curriculum review"
+    },
+    {
+      "id": "PROJECT-D",
+      "title": "Electricity Detective",
+      "grade": null,
+      "pilot_focus": false,
+      "status": "full-library-development",
+      "verification": "Assign grade and map textbook concepts after curriculum review"
+    },
+    {
+      "id": "PROJECT-E",
+      "title": "Waste-to-Energy Challenge",
+      "grade": null,
+      "pilot_focus": false,
+      "status": "full-library-development",
+      "verification": "Assign grade and map textbook concepts after curriculum review"
+    }
+  ],
+  "additional_pilot_unit": {
+    "id": "G11-GAS",
+    "title": "Gas Lab Challenge",
+    "grade": 11,
+    "pilot_focus": true,
+    "status": "development-priority",
+    "verification": "Final Grade 11 Chemistry textbook mapping and teacher review required",
+    "note": "This is the Grade 11 research pilot learning unit and is separate from the five-project A–E library."
+  },
   "pilot": {
     "cohorts": 2,
-    "units": ["G10-WATER", "G11-GAS"],
-    "approval": "not-authorised-until-all-readiness-gates-complete"
+    "units": [
+      "PROJECT-A",
+      "G11-GAS"
+    ],
+    "allocation": {
+      "Grade 10": "Smart Water Guardians",
+      "Grade 11": "Gas Lab Challenge"
+    },
+    "approval": "subject to curriculum verification, teacher review, ethics and site readiness"
   }
 }
