@@ -125,7 +125,7 @@ def login():
         attempts.clear()
         session.clear(); session["role"] = role; session["actor"] = role; session["csrf_token"] = secrets.token_urlsafe(32)
         target = request.form.get("next", "/research")
-        if not target.startswith("/") or target.startswith("//"): target = "/research"
+        if not re.fullmatch(r"/[A-Za-z0-9/_-]*", target) or target.startswith("//"): target = "/facilitator"
         return redirect("/facilitator" if role in ("teacher", "facilitator") and target == "/research" else target)
     attempts.append(now)
     return "Sign in failed. Check credentials and staff role configuration.", 401
@@ -708,14 +708,13 @@ def water_calculator():
 
 @app.route("/resources/water-smart-module-draft")
 def water_module_draft():
-    return send_file(
-        os.path.join(BASE_DIR, "artifacts", "bilingual-stem-module-draft.md"),
-        mimetype="text/markdown; charset=utf-8",
-    )
+    return redirect("/projects/smart-water-guardians")
 
 
 @app.route("/downloads/water-calculator-kolibri.zip")
 def water_calculator_bundle():
+    if not os.path.isfile(os.path.join(BASE_DIR, "artifacts", "offline-water-calculator-kolibri.zip")):
+        return "Offline package not built yet. Use the native Water Lab.", 404
     return send_file(
         os.path.join(BASE_DIR, "artifacts", "offline-water-calculator-kolibri.zip"),
         as_attachment=True,
@@ -726,6 +725,8 @@ def water_calculator_bundle():
 
 @app.route("/downloads/stem-myanmar-kolibri-home.zip")
 def learning_home_bundle():
+    if not os.path.isfile(os.path.join(BASE_DIR, "artifacts", "stem-myanmar-kolibri-home.zip")):
+        return "Offline package not built yet. Use the local learner portal.", 404
     return send_file(
         os.path.join(BASE_DIR, "artifacts", "stem-myanmar-kolibri-home.zip"),
         as_attachment=True,
@@ -741,17 +742,12 @@ def learning_home_bundle():
 # Main
 # ──────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    if os.path.exists(SCHEMA_PATH) or os.path.exists(DB_PATH):
-        init_db()
-    else:
-        print("Research schema missing: learner preview only; do not enter research data.")
+    print("Learner preview only. Research database is not opened or modified.")
     print("=" * 60)
     print(" MGT590 Offline-First STEM Platform — Backend")
     print("=" * 60)
     if config.MODE == "pilot":
         raise SystemExit("Pilot mode is disabled until readiness and ethics gates are verified.")
-    if config.MODE == "pilot" and not config.SECRET_KEY:
-        raise SystemExit("ARP_SECRET_KEY must be set before starting in pilot mode")
     app_port = config.PORT
     app_host = config.HOST
     print(f" Learner home: http://{app_host}:{app_port}")
