@@ -1,0 +1,439 @@
+{
+  "smart-water-guardians": [
+    {
+      "id": "water-use",
+      "title": "Water Consumption / ရေအသုံးပြုမှု",
+      "theory": "Monthly use = learners × litres per learner per day × days. A saving target is a prediction, not a measured result.",
+      "my": "ကျောင်းသားဦးရေ၊ တစ်နေ့သုံးရေပမာဏနှင့် ကျောင်းတက်ရက်တို့ကို မြှောက်၍ လစဉ်ရေသုံးစွဲမှု ခန့်မှန်းနိုင်သည်။",
+      "controls": [
+        {
+          "key": "learners",
+          "label": "Learners",
+          "value": 200,
+          "min": 10,
+          "max": 1000,
+          "step": 10
+        },
+        {
+          "key": "litres",
+          "label": "Litres/person/day",
+          "value": 5,
+          "min": 1,
+          "max": 20,
+          "step": 1
+        },
+        {
+          "key": "days",
+          "label": "Days",
+          "value": 22,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        },
+        {
+          "key": "saving",
+          "label": "Saving target (%)",
+          "value": 30,
+          "min": 0,
+          "max": 60,
+          "step": 5
+        }
+      ],
+      "model": "water",
+      "task": "Predict savings before moving sliders. Compare two scenarios.",
+      "example": "200 × 5 × 22 = 22,000 L; 30% = 6,600 L saved.",
+      "question": "If use is 1000 L and savings are 20%, how many litres are saved?",
+      "options": [
+        "20",
+        "200",
+        "800"
+      ],
+      "answer": 1,
+      "feedback": "Saving = 1000 × 0.20 = 200 L."
+    },
+    {
+      "id": "pressure",
+      "title": "Water Pressure and Flow / ရေဖိအားနှင့် စီးဆင်းမှု",
+      "theory": "Gauge pressure in still water is p = ρgh. Ideal outlet speed is √(2gh); real flow also depends on the opening and losses.",
+      "my": "ရေအနက်တိုးလာလျှင် ရေဖိအား တိုးလာသည်။",
+      "controls": [
+        {
+          "key": "depth",
+          "label": "Water depth (m)",
+          "value": 0.5,
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1
+        }
+      ],
+      "model": "pressure",
+      "task": "Predict what happens when depth doubles. This is an ideal model, not a plumbing design.",
+      "example": "At 0.5 m, gauge pressure is about 4,905 Pa.",
+      "question": "Which variable increases gauge pressure in the same liquid?",
+      "options": [
+        "Depth",
+        "Container colour",
+        "Time of day"
+      ],
+      "answer": 0,
+      "feedback": "Pressure increases with depth."
+    },
+    {
+      "id": "filter",
+      "title": "Water Filtration / ရေစစ်ထုတ်ခြင်း",
+      "theory": "A simple filter can remove some suspended particles, but does not guarantee removal of pathogens or dissolved chemicals. This model uses assumed removal percentages.",
+      "my": "ရေစစ်ခြင်းသည် အမှုန်အချို့ကို ဖယ်ရှားနိုင်သော်လည်း သောက်သုံးရန် ဘေးကင်းကြောင်း အာမမခံနိုင်ပါ။",
+      "controls": [
+        {
+          "key": "initial",
+          "label": "Initial particles (model units)",
+          "value": 100,
+          "min": 10,
+          "max": 200,
+          "step": 10
+        },
+        {
+          "key": "removal",
+          "label": "Assumed removal (%)",
+          "value": 60,
+          "min": 0,
+          "max": 95,
+          "step": 5
+        }
+      ],
+      "model": "filter",
+      "task": "Compare assumptions, then design a teacher-supervised comparison using clean materials. Never drink the water.",
+      "example": "100 model units × (1 − 0.6) = 40 remaining.",
+      "question": "Does clear filtered water prove it is safe to drink?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if cold"
+      ],
+      "answer": 1,
+      "feedback": "Clarity does not establish microbiological or chemical safety."
+    },
+    {
+      "id": "rain",
+      "title": "Rainwater Harvesting / မိုးရေစုဆောင်းခြင်း",
+      "theory": "Potential collection (L) = roof area (m²) × rainfall (mm) × collection factor. One millimetre over one square metre equals one litre.",
+      "my": "မိုးရေစုဆောင်းနိုင်သည့် ပမာဏကို အမိုးဧရိယာ၊ မိုးရေချိန်နှင့် စုဆောင်းနိုင်မှုအချိုးဖြင့် ခန့်မှန်းနိုင်သည်။",
+      "controls": [
+        {
+          "key": "area",
+          "label": "Roof area (m²)",
+          "value": 50,
+          "min": 10,
+          "max": 200,
+          "step": 10
+        },
+        {
+          "key": "rain",
+          "label": "Rainfall (mm)",
+          "value": 20,
+          "min": 0,
+          "max": 100,
+          "step": 5
+        },
+        {
+          "key": "factor",
+          "label": "Collection factor (%)",
+          "value": 80,
+          "min": 10,
+          "max": 100,
+          "step": 5
+        },
+        {
+          "key": "capacity",
+          "label": "Tank capacity (L)",
+          "value": 500,
+          "min": 100,
+          "max": 5000,
+          "step": 100
+        }
+      ],
+      "model": "rain",
+      "task": "Compare collection and storage. Assume the tank begins empty.",
+      "example": "50 × 20 × 0.8 = 800 L; a 500 L empty tank cannot hold it all.",
+      "question": "What does 1 mm of rain over 1 m² equal?",
+      "options": [
+        "1 L",
+        "10 L",
+        "100 L"
+      ],
+      "answer": 0,
+      "feedback": "0.001 m × 1 m² = 0.001 m³ = 1 L."
+    },
+    {
+      "id": "alert",
+      "title": "Smart Water Technology / ရေစောင့်ကြည့်နည်းပညာ",
+      "theory": "A threshold algorithm compares measured water level with a target. A simulated alert is not a certified safety system.",
+      "my": "ရေမျက်နှာပြင်အမြင့်ကို သတ်မှတ်တန်ဖိုးနှင့် နှိုင်းယှဉ်၍ သတိပေးနိုင်သည်။",
+      "controls": [
+        {
+          "key": "level",
+          "label": "Tank fill (%)",
+          "value": 65,
+          "min": 0,
+          "max": 100,
+          "step": 5
+        },
+        {
+          "key": "threshold",
+          "label": "High-level alert threshold (%)",
+          "value": 80,
+          "min": 50,
+          "max": 100,
+          "step": 5
+        }
+      ],
+      "model": "alert",
+      "task": "Test values below, at and above the threshold. Explain false alerts and sensor errors.",
+      "example": "If level ≥ threshold, show an alert.",
+      "question": "At level 80% and threshold 80%, should a ≥ rule alert?",
+      "options": [
+        "Yes",
+        "No",
+        "Only at 100%"
+      ],
+      "answer": 0,
+      "feedback": "Equality satisfies the threshold."
+    },
+    {
+      "id": "brainstorm",
+      "title": "Brainstorming and Innovation / အကြံဉာဏ်ဖော်ထုတ်ခြင်း",
+      "theory": "Ask, imagine, plan, create, test, improve and share. Compare alternatives with explicit criteria rather than selecting the first idea.",
+      "my": "ပြဿနာသတ်မှတ်၊ အကြံထုတ်၊ စီစဉ်၊ ဖန်တီး၊ စမ်းသပ်၊ ပြုပြင်ပြီး ရလဒ်မျှဝေပါ။",
+      "controls": [
+        {
+          "key": "benefit",
+          "label": "Expected benefit (1–5)",
+          "value": 4,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility (1–5)",
+          "value": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "key": "maintenance",
+          "label": "Ease of maintenance (1–5)",
+          "value": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        }
+      ],
+      "model": "score",
+      "task": "Develop two different ideas. Score each, explain the assumptions, and choose a test to improve your preferred idea.",
+      "example": "Equal-weight illustrative score = (4+3+3)/3 = 3.33.",
+      "question": "What makes an idea stronger?",
+      "options": [
+        "Evidence and testing",
+        "Popularity alone",
+        "The highest price"
+      ],
+      "answer": 0,
+      "feedback": "Evidence and iteration improve design reasoning."
+    }
+  ],
+  "smart-irrigation-system": [
+    {
+      "id": "irrigation",
+      "title": "Smart Agriculture Lab / စိုက်ပျိုးရေးနည်းပညာ",
+      "theory": "Delivery = flow × duration. Compare delivered water with a stated target; actual plant needs vary.",
+      "my": "ရေစီးနှုန်းနှင့် အချိန်ကို မြှောက်၍ ပေးဝေသော ရေပမာဏကို တွက်နိုင်သည်။",
+      "controls": [
+        {
+          "key": "flow",
+          "label": "Flow (L/min)",
+          "value": 2,
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5
+        },
+        {
+          "key": "minutes",
+          "label": "Duration (min)",
+          "value": 10,
+          "min": 1,
+          "max": 30,
+          "step": 1
+        },
+        {
+          "key": "target",
+          "label": "Target (L)",
+          "value": 15,
+          "min": 1,
+          "max": 100,
+          "step": 1
+        }
+      ],
+      "model": "irrigation",
+      "task": "Compare two watering plans. Use teacher-provided plant requirements.",
+      "example": "2 L/min × 10 min = 20 L.",
+      "question": "At 2 L/min for 5 min, how much water is delivered?",
+      "options": [
+        "2 L",
+        "10 L",
+        "25 L"
+      ],
+      "answer": 1,
+      "feedback": "Flow × time = 10 L."
+    }
+  ],
+  "earthquake-resistant-building": [
+    {
+      "id": "structure",
+      "title": "Structural Engineering Lab / အဆောက်အအုံပုံစံလေ့လာခန်း",
+      "theory": "For a simplified rigid model, a wider base relative to centre-of-mass height generally increases resistance to tipping. This does not predict earthquake performance.",
+      "my": "အခြေခံအကျယ်နှင့် ဒြပ်ထုဗဟိုအမြင့်တို့သည် ပုံစံ၏ တည်ငြိမ်မှုအပေါ် သက်ရောက်သည်။",
+      "controls": [
+        {
+          "key": "base",
+          "label": "Base width (cm)",
+          "value": 20,
+          "min": 5,
+          "max": 50,
+          "step": 5
+        },
+        {
+          "key": "height",
+          "label": "Centre-of-mass height (cm)",
+          "value": 20,
+          "min": 5,
+          "max": 50,
+          "step": 5
+        }
+      ],
+      "model": "structure",
+      "task": "Compare two small lightweight models with equal materials. Do not assess real buildings.",
+      "example": "A simplified tipping ratio is half-width divided by centre-of-mass height.",
+      "question": "Which change increases this model ratio?",
+      "options": [
+        "Narrower base",
+        "Wider base",
+        "Higher centre of mass"
+      ],
+      "answer": 1,
+      "feedback": "A wider base increases the ratio."
+    }
+  ],
+  "electricity-detective": [
+    {
+      "id": "circuit",
+      "title": "Electrical Innovation Lab / လျှပ်စစ်လေ့လာခန်း",
+      "theory": "Ohm’s law for an ideal resistor: I = V/R. Power = VI. This is a virtual low-voltage circuit only.",
+      "my": "အုမ်းနိယာမအရ လျှပ်စီးကြောင်းသည် ဗို့အားကို ခုခံမှုဖြင့် စားထားသော တန်ဖိုးဖြစ်သည်။",
+      "controls": [
+        {
+          "key": "voltage",
+          "label": "Voltage (V)",
+          "value": 3,
+          "min": 1,
+          "max": 6,
+          "step": 1
+        },
+        {
+          "key": "resistance",
+          "label": "Resistance (Ω)",
+          "value": 100,
+          "min": 10,
+          "max": 200,
+          "step": 10
+        }
+      ],
+      "model": "circuit",
+      "task": "Predict current before changing resistance. Use simulations; never connect to mains.",
+      "example": "3 V / 100 Ω = 0.03 A.",
+      "question": "If voltage stays fixed and resistance doubles, current is…",
+      "options": [
+        "Doubled",
+        "Halved",
+        "Unchanged"
+      ],
+      "answer": 1,
+      "feedback": "I = V/R."
+    }
+  ],
+  "waste-to-energy-challenge": [
+    {
+      "id": "waste",
+      "title": "Green Energy Lab / အစိမ်းရောင်စွမ်းအင်",
+      "theory": "Illustrative recoverable energy = waste mass × assumed energy yield × efficiency. This is a conceptual calculation, not a biogas experiment.",
+      "my": "စွန့်ပစ်ပစ္စည်းဒြပ်ထု၊ ယူဆထားသော စွမ်းအင်ထွက်နှုန်းနှင့် ထိရောက်မှုတို့ဖြင့် စွမ်းအင်ကို ခန့်မှန်းနိုင်သည်။",
+      "controls": [
+        {
+          "key": "mass",
+          "label": "Waste (kg)",
+          "value": 10,
+          "min": 1,
+          "max": 50,
+          "step": 1
+        },
+        {
+          "key": "yield",
+          "label": "Assumed yield (kWh/kg)",
+          "value": 2,
+          "min": 0.5,
+          "max": 4,
+          "step": 0.5
+        },
+        {
+          "key": "efficiency",
+          "label": "Recovery efficiency (%)",
+          "value": 30,
+          "min": 0,
+          "max": 80,
+          "step": 5
+        }
+      ],
+      "model": "waste",
+      "task": "Compare two assumed recovery scenarios. Do not produce, store or ignite gases.",
+      "example": "10 × 2 × 0.30 = 6 kWh.",
+      "question": "Does all input energy become useful output?",
+      "options": [
+        "Always",
+        "No",
+        "Only at night"
+      ],
+      "answer": 1,
+      "feedback": "Conversion losses limit useful output."
+    }
+  ],
+  "gas-lab-challenge": [
+    {
+      "id": "gas",
+      "title": "Molecular Science Lab / ဓာတ်ငွေ့မော်လီကျူးလေ့လာခန်း",
+      "theory": "At fixed gas amount and temperature, ideal gas pressure is inversely proportional to volume: P₁V₁ = P₂V₂. This is a virtual model only.",
+      "my": "အပူချိန်နှင့် ဓာတ်ငွေ့ပမာဏ မပြောင်းလဲလျှင် ဖိအားသည် ထုထည်နှင့် ပြောင်းပြန်အချိုးကျသည်။",
+      "controls": [
+        {
+          "key": "volume",
+          "label": "Volume (L)",
+          "value": 2,
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5
+        }
+      ],
+      "model": "gas",
+      "task": "Start at 100 kPa and 2 L. Change volume, record pressure and explain the pattern. Never compress real sealed containers.",
+      "example": "At 4 L, P = 100 × 2 / 4 = 50 kPa.",
+      "question": "If volume doubles at constant temperature, pressure becomes…",
+      "options": [
+        "Double",
+        "Half",
+        "Four times"
+      ],
+      "answer": 1,
+      "feedback": "Boyle’s law gives half the original pressure."
+    }
+  ]
+}
