@@ -74,6 +74,8 @@ def protect_staff_routes():
             if not supplied or not hmac.compare_digest(supplied, session.get("csrf_token", "")):
                 return "CSRF token missing or invalid", 403
         return None
+    if request.path == "/facilitator" and session.get("role") not in ("teacher", "facilitator", "researcher", "admin"):
+        return redirect(url_for("login", next="/facilitator"))
     if request.path in ("/research", "/pilot-readiness", "/resources/water-smart-module-draft") or request.path.startswith("/api/") or request.path.startswith("/downloads/"):
         if session.get("role") not in ("researcher", "admin", "teacher", "facilitator"):
             if request.path.startswith("/api/"):
@@ -98,7 +100,7 @@ def security_headers(response):
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "GET":
-        next_path = request.args.get("next", "/research")
+        next_path = request.args.get("next", "/facilitator")
         if not re.fullmatch(r"/[A-Za-z0-9/_-]*", next_path) or next_path.startswith("//"):
             next_path = "/research"
         return """<!doctype html><html><meta charset=utf-8><title>Staff sign in</title><meta name=viewport content='width=device-width,initial-scale=1'><main style='max-width:28rem;margin:4rem auto;font:16px system-ui'><h1>Staff sign in</h1><p>Use the staff password configured by the administrator.</p><form method=post><label>Role <select name=role><option>teacher</option><option>facilitator</option><option>researcher</option><option>admin</option></select></label><p><label>Password <input type=password name=password required autocomplete=current-password></label></p><input type=hidden name=csrf value='""" + session.get("csrf_token", "") + "'><input type=hidden name=next value='" + next_path + "'><button>Sign in</button></form></main></html>"
@@ -115,7 +117,7 @@ def login():
         session.clear(); session["role"] = role; session["actor"] = role; session["csrf_token"] = secrets.token_urlsafe(32)
         target = request.form.get("next", "/research")
         if not target.startswith("/") or target.startswith("//"): target = "/research"
-        return redirect(target)
+        return redirect("/facilitator" if role in ("teacher", "facilitator") and target == "/research" else target)
     attempts.append(now)
     return "Sign in failed. Check credentials and staff role configuration.", 401
 
@@ -651,6 +653,11 @@ def index():
     return send_file(os.path.join(DASHBOARD_DIR, "learning-home.html"))
 
 
+@app.route("/facilitator")
+def facilitator_centre():
+    return send_file(os.path.join(DASHBOARD_DIR, "facilitator.html"))
+
+
 @app.route("/research")
 def research_dashboard():
     return send_file(os.path.join(DASHBOARD_DIR, "index.html"))
@@ -678,6 +685,8 @@ def learner_project(project_id):
         project["resources"] = resource_catalogue.get("projects", {}).get(project_id, {}).get("resources", [])
     else:
         project["resources"] = []
+    with open(os.path.join(BASE_DIR, "data-layer", "labs.json"), encoding="utf-8") as source:
+        project["labs"] = json.load(source).get(project_id, [])
     template_path = os.path.join(DASHBOARD_DIR, "project-learning.html")
     with open(template_path, "r", encoding="utf-8") as source:
         template = source.read()
@@ -685,7 +694,7 @@ def learner_project(project_id):
 
 @app.route("/tools/water-calculator")
 def water_calculator():
-    return send_file(os.path.join(BASE_DIR, "artifacts", "offline-water-calculator.html"))
+    return redirect("/projects/smart-water-guardians#water-use")
 
 
 @app.route("/resources/water-smart-module-draft")
@@ -723,7 +732,10 @@ def learning_home_bundle():
 # Main
 # ──────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    init_db()
+    if os.path.exists(SCHEMA_PATH) or os.path.exists(DB_PATH):
+        init_db()
+    else:
+        print("Research schema missing: learner preview only; do not enter research data.")
     print("=" * 60)
     print(" MGT590 Offline-First STEM Platform — Backend")
     print("=" * 60)
