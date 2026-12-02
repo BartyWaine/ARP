@@ -1,45 +1,46 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b46"><title>STEM Myanmar | Project Learning Pathway</title>
-<style>
-:root{--navy:#102b46;--teal:#168b78;--gold:#efbd52;--ink:#172b3a;--muted:#647786;--paper:#f3f6f7;--line:#dce5e9}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:22px}header{background:var(--navy);color:white;padding:16px 0}a{color:inherit}.back{color:#bcecdf;text-decoration:none;font-weight:700}.hero{padding:34px 0 22px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:800;color:var(--teal)}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:8px 0}.muted{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.pill{display:inline-block;background:#e4f4ef;color:#12604e;border-radius:30px;padding:5px 10px;font-size:.78rem;font-weight:800}.warning{background:#fff7e5;border-color:#ead7a5;color:#634c1b}.mission{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fff}.mission h3{margin:4px 0}.mission ul{padding-left:20px}.xp{color:#087e68;font-weight:800}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.btn{border:0;border-radius:9px;background:var(--teal);color:white;padding:10px 14px;font-weight:800;cursor:pointer}.progress{height:10px;background:#e4ebed;border-radius:30px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0}.small{font-size:.9rem}@media(max-width:650px){.grid{grid-template-columns:1fr}}
-</style></head>
-<body><header><div class="wrap"><a class="back" href="/">← STEM Myanmar home</a></div></header>
-<main class="wrap"><section class="hero"><div class="eyebrow" id="code"></div><h1 id="title"></h1><p class="muted" id="subtitle"></p><p id="overview"></p><span class="pill" id="pilot"></span></section>
-<section class="panel warning"><strong>Curriculum alignment notice</strong><p class="small" id="curriculum"></p></section>
-<section class="panel"><div class="grid"><div><div class="eyebrow">Quest progress</div><h2><span id="done">0</span> / <span id="total">0</span> missions complete</h2><div class="progress"><span id="bar"></span></div></div><div><div class="eyebrow">Experience</div><h2 id="xp">0 XP</h2><p class="muted small">Demo progress is stored in this browser only.</p></div></div></section>
-<section><div class="eyebrow">Learning missions</div><h2>Explore • Investigate • Design • Explain</h2><div id="missions"></div></section>
-<section class="panel"><h2>Resources for this project</h2><p class="muted small">Resources are listed separately for each project. Links appear only after the exact source has been checked and added.</p><div id="resources"></div><h2>Digital learning tools</h2><ul id="tools"></ul><h2>Safety and responsible practice</h2><ul id="safety"></ul></section>
-<section class="panel"><h2>How your work will be assessed</h2><ul id="assessment"></ul><p class="muted small">Teacher review and verified Myanmar textbook references must be added before classroom delivery.</p><button class="btn" id="reset">Reset this project demo</button></section>
-</main>
-<script>
-const PROJECT={{ project|tojson }};
-const key='stemQuest:'+PROJECT.id;
-let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
-const el=id=>document.getElementById(id);
-el('code').textContent='PROJECT '+PROJECT.code+' • GRADE '+(PROJECT.grade_suggestion||'TO BE CONFIRMED');
-el('title').textContent=PROJECT.title;el('subtitle').textContent=PROJECT.subtitle;el('overview').textContent=PROJECT.overview;
-el('pilot').textContent=PROJECT.pilot_unit?'Selected Grade 10 ARP pilot unit':'Platform project library';
-el('curriculum').textContent=PROJECT.curriculum_mapping.status==='pending'?PROJECT.grade_status+'. Exact textbook chapter/page references are pending verification. Do not treat this page as confirmed official syllabus alignment.':'Curriculum references verified.';
-el('total').textContent=PROJECT.missions.length;
-const missions=el('missions');
-PROJECT.missions.forEach((m,i)=>{const article=document.createElement('article');article.className='mission';const h=document.createElement('h3');h.textContent=m.title;const obj=document.createElement('p');obj.textContent=m.objective;const ul=document.createElement('ul');m.steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;ul.append(li)});const ev=document.createElement('p');ev.className='small muted';ev.textContent='Evidence: '+m.evidence;const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[i];cb.addEventListener('change',()=>{state[i]=cb.checked;save()});label.append(cb,document.createTextNode(' Mark mission complete'));const reward=document.createElement('p');reward.className='xp';reward.textContent='Reward: '+m.xp+' XP';article.append(h,obj,ul,ev,label,reward);missions.append(article)});
-function fillList(id,items){const ul=el(id);items.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)})}
-fillList('tools',PROJECT.tools);fillList('safety',PROJECT.safety);fillList('assessment',PROJECT.assessment);
-const resourceBox=el('resources');
-(PROJECT.resources||[]).forEach(resource=>{
- const row=document.createElement('div');row.className='mission';
- const heading=document.createElement('strong');heading.textContent=resource.title||resource.type;
- const detail=document.createElement('p');detail.className='small muted';detail.textContent=resource.description||'';
- row.append(heading,detail);
- const validDestination=typeof resource.destination==='string' && /^(https?:\\/\\/|\\/)/.test(resource.destination);
- if(validDestination){
-   const link=document.createElement('a');link.href=resource.destination;link.textContent='Open resource →';link.className='back';link.target=resource.destination.startsWith('/')?'_self':'_blank';if(link.target==='_blank')link.rel='noopener noreferrer';row.append(link);
- }else{
-   const status=document.createElement('span');status.className='pill';status.textContent='Resource link awaiting verification';row.append(status);
- }
- resourceBox.append(row);
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ project.title }} | STEM Myanmar</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#173346;font:16px/1.65 system-ui,sans-serif}header{background:#102b46;color:white;padding:16px}header a{color:white;margin-right:20px}.wrap{max-width:1080px;margin:auto;padding:22px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15}h2,h3{line-height:1.3}.panel,article{background:white;border:1px solid #d4e0e6;border-radius:14px;padding:20px;margin:18px 0}a{color:#126b75}button{background:#126b75;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer;font:inherit}button:disabled{opacity:.6}input[type=range]{width:100%;accent-color:#126b75}label{display:block;margin:10px 0}textarea{width:100%;min-height:80px;font:inherit;border:1px solid #99aab5;border-radius:6px;padding:8px}select{font:inherit;max-width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.note{background:#fff8e3;border-left:4px solid #bf922c;padding:12px}.result{background:#e6f6f1;padding:14px;border-radius:10px;font-weight:bold;white-space:pre-line}.bar{height:14px;background:#dbe6ea;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:#168b78}.muted{color:#526a78}.jump a{display:inline-block;margin:5px 12px 5px 0}.quiz label{display:flex;gap:8px}.quiz input{align-self:flex-start;margin-top:8px}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}.badge{display:inline-block;background:#e6f6f1;color:#12604e;border-radius:20px;padding:5px 12px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d4e0e6;padding:6px;text-align:left}@media(max-width:650px){.grid{grid-template-columns:1fr}}@media print{header,button,input[type=range],.jump{display:none}.panel,article{break-inside:avoid}}
+</style></head><body><header><a href="/">STEM Myanmar</a><a href="/facilitator">Facilitator centre</a></header><main class="wrap">
+<h1>{{ project.title }}</h1><p>{{ project.overview }}</p><p class="note">Draft enrichment material. Exact Myanmar textbook chapter/page mapping and educator review are pending. Only Smart Water Guardians (Grade 10) and Gas Lab Challenge (Grade 11) are proposed ARP pilot units; other projects are library activities.</p>
+<section class="panel"><h2>STEM Quest / စိန်ခေါ်မှု</h2><p id="progress" aria-live="polite"></p><div class="bar"><span id="progressbar"></span></div><p id="badge" class="badge"></p><p class="muted">Practice XP is awarded once per correctly answered lab quiz. Notes and progress remain in this browser, not research records. Do not enter personal information.</p><button id="reset">Reset this project's local practice</button></section>
+<nav class="jump" aria-label="Labs">{% for lab in project.labs %}<a href="#{{ lab.id }}">{{ lab.title }}</a>{% endfor %}</nav>
+<div id="labs"></div>
+<section class="panel"><h2>Design studio / ဒီဇိုင်းဖန်တီးခြင်း</h2><p>Complete the project investigation, document your evidence and explain how you would improve your design. Print this page for a paper worksheet.</p>{% for m in project.missions %}<details><summary>{{ m.title }}</summary><p>{{ m.objective }}</p><ol>{% for step in m.steps %}<li>{{ step }}</li>{% endfor %}</ol><p><strong>Evidence:</strong> {{ m.evidence }}</p></details>{% endfor %}
+<div id="design"></div><button id="save-design">Save local design notes</button><p id="design-status" aria-live="polite"></p></section>
+<section class="panel"><h2>Safety and assessment</h2><ul>{% for item in project.safety %}<li>{{ item }}</li>{% endfor %}</ul><h3>Teacher feedback criteria (not research scoring)</h3><ul>{% for item in project.assessment %}<li>{{ item }}</li>{% endfor %}</ul><button onclick="window.print()">Print worksheet / save PDF</button></section>
+<section class="panel"><h2>Resource library</h2><p>Native labs, theory, examples, quizzes and worksheets above require no external website. Kolibri, GeoGebra, PhET and official textbook files are separate resources pending verified local installation and permissions.</p>{% for r in project.resources %}<p><strong>{{ r.title }}</strong> — {{ r.status }}</p>{% endfor %}</section>
+</main><script>
+const P={{ project|tojson }};
+const key='stem-native-v2:'+P.id;let state={answers:{},notes:{},design:{}};
+try{const loaded=JSON.parse(localStorage.getItem(key)||'null');if(loaded&&loaded.answers&&loaded.notes&&loaded.design)state=loaded}catch(e){}
+const by=id=>document.getElementById(id);const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
+const num=n=>Number(n.toFixed(2)).toLocaleString('en-US');
+function model(name,v){switch(name){
+case 'water':{const total=v.learners*v.litres*v.days;return [['Monthly use',total,'L'],['Potential savings',total*v.saving/100,'L'],['Remaining use',total*(1-v.saving/100),'L']]}
+case 'pressure':return [['Gauge pressure',1000*9.81*v.depth,'Pa'],['Ideal outlet speed',Math.sqrt(2*9.81*v.depth),'m/s']];
+case 'filter':return [['Particles remaining',v.initial*(1-v.removal/100),'model units'],['Particles removed',v.initial*v.removal/100,'model units']];
+case 'rain':{const n=v.area*v.rain*v.factor/100;return [['Potential collection',n,'L'],['Stored in empty tank',Math.min(n,v.capacity),'L'],['Excess',Math.max(0,n-v.capacity),'L']]}
+case 'alert':return [['Level',v.level,'%'],['Alert',v.level>=v.threshold?'HIGH LEVEL':'Normal','']];
+case 'score':return [['Illustrative score',(v.benefit+v.feasibility+v.maintenance)/3,'/5']];
+case 'irrigation':return [['Delivered',v.flow*v.minutes,'L'],['Difference from target',v.flow*v.minutes-v.target,'L']];
+case 'structure':return [['Simplified tipping ratio',v.base/(2*v.height),'']];
+case 'circuit':return [['Current',v.voltage/v.resistance*1000,'mA'],['Power',v.voltage*v.voltage/v.resistance*1000,'mW']];
+case 'waste':return [['Illustrative recovered energy',v.mass*v.yield*v.efficiency/100,'kWh']];
+case 'gas':return [['Ideal pressure',200/v.volume,'kPa']];
+default:return []}}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch(e){return false}}
+function update(){const n=P.labs.filter(l=>state.answers[l.id]===true).length;by('progress').textContent=n+' / '+P.labs.length+' lab quizzes passed • '+n*150+' XP';by('progressbar').style.width=(P.labs.length?100*n/P.labs.length:0)+'%';by('badge').textContent=n===P.labs.length&&n>0?'Lab Explorer badge earned':n?'Science Explorer':'Ready to explore'}
+P.labs.forEach(l=>{
+const a=make('article');a.id=l.id;a.append(make('h2',l.title),make('p',l.theory));const my=make('p',l.my);my.lang='my';a.append(my,make('h3','Worked example / နမူနာ'),make('p',l.example),make('h3','Predict and investigate'),make('p',l.task));
+const grid=make('div');grid.className='grid';const controls=make('div'),display=make('div');display.className='result';display.setAttribute('aria-live','polite');grid.append(controls,display);a.append(grid);
+const values={};const redraw=()=>{display.textContent=model(l.model,values).map(([label,value,unit])=>label+': '+(typeof value==='number'?num(value):value)+' '+unit).join('\n')};
+l.controls.forEach(c=>{values[c.key]=c.value;const label=make('label');const text=make('span',c.label+': '+c.value);const input=make('input');input.type='range';input.min=c.min;input.max=c.max;input.step=c.step;input.value=c.value;input.addEventListener('input',()=>{values[c.key]=Number(input.value);text.textContent=c.label+': '+input.value;redraw()});label.append(text,input);controls.append(label)});redraw();
+const record=make('button','Record trial');const table=make('table');const rows=[];record.onclick=()=>{if(rows.length>=12)return;rows.push({...values});const tr=make('tr');tr.append(make('td',String(rows.length)),make('td',Object.entries(values).map(([k,v])=>k+'='+v).join(', ')),make('td',display.textContent));table.append(tr)};const head=make('tr');['Trial','Inputs','Model output'].forEach(x=>head.append(make('th',x)));table.append(head);a.append(record,table);
+const noteLabel=make('label','Prediction, observations and explanation (local notes)');const note=make('textarea');note.value=state.notes[l.id]||'';noteLabel.append(note);const saveNote=make('button','Save notes');const noteStatus=make('p');noteStatus.setAttribute('aria-live','polite');saveNote.onclick=()=>{state.notes[l.id]=note.value.slice(0,4000);noteStatus.textContent=save()?'Saved in this browser.':'Storage unavailable; print your notes.'};a.append(noteLabel,saveNote,noteStatus);
+const quiz=make('fieldset');quiz.className='quiz';quiz.append(make('legend',l.question));l.options.forEach((o,i)=>{const label=make('label');const input=make('input');input.type='radio';input.name='quiz-'+l.id;input.value=i;label.append(input,document.createTextNode(o));quiz.append(label)});const check=make('button','Check answer');const feedback=make('p',state.answers[l.id]?'Previously passed.':'');feedback.setAttribute('aria-live','polite');check.onclick=()=>{const selected=quiz.querySelector('input:checked');if(!selected){feedback.textContent='Choose an answer.';return}if(Number(selected.value)===l.answer){state.answers[l.id]=true;feedback.textContent='Correct! '+l.feedback+(save()?'':' Progress could not be saved.');update()}else{feedback.textContent='Try again. Review the example and model.'}};quiz.append(check,feedback);a.append(quiz);by('labs').append(a)
 });
-function save(){localStorage.setItem(key,JSON.stringify(state));const count=PROJECT.missions.filter((m,i)=>state[i]).length;const points=PROJECT.missions.reduce((s,m,i)=>s+(state[i]?m.xp:0),0);el('done').textContent=count;el('xp').textContent=points+' XP';el('bar').style.width=(count/PROJECT.missions.length*100)+'%'}
-el('reset').addEventListener('click',()=>{state={};save();location.reload()});save();
+const designFields=['Ask: define the problem','Imagine: propose at least two ideas','Plan: compare alternatives and constraints','Create: describe or sketch a model','Test: record observations and limitations','Improve: revise using evidence','Share: explain your final recommendation'];
+designFields.forEach((prompt,i)=>{const label=make('label',prompt),t=make('textarea');t.value=state.design[i]||'';t.dataset.index=i;label.append(t);by('design').append(label)});
+by('save-design').onclick=()=>{by('design').querySelectorAll('textarea').forEach(t=>state.design[t.dataset.index]=t.value.slice(0,4000));by('design-status').textContent=save()?'Saved locally.':'Storage unavailable; print your work.'};
+by('reset').onclick=()=>{if(confirm('Clear this project’s local notes and quiz progress?')){try{localStorage.removeItem(key)}catch(e){}location.reload()}};update();
 </script></body></html>
