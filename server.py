@@ -66,16 +66,24 @@ _login_attempts = defaultdict(deque)
 
 @app.before_request
 def protect_staff_routes():
-    if os.environ.get("ARP_MODE", "development") == "pilot" and not os.environ.get("ARP_SECRET_KEY"):
-        return jsonify({"error": "ARP_SECRET_KEY must be configured in pilot mode"}), 503
+    if os.environ.get("ARP_MODE", "development") == "pilot":
+        return jsonify({"error": "Pilot mode is disabled pending readiness and ethics verification"}), 503
     if request.path == "/login" or request.path == "/logout" or request.path in ("/", "/tools/water-calculator") or request.path.startswith("/assets/") or request.path.startswith("/projects/"):
         if request.method == "POST":
             supplied = request.form.get("csrf", "") or request.headers.get("X-CSRF-Token", "")
             if not supplied or not hmac.compare_digest(supplied, session.get("csrf_token", "")):
                 return "CSRF token missing or invalid", 403
         return None
+    # Legacy research APIs are not enabled in the educational preview.
+    # The original schema and research consent/withdrawal workflow remain unverified.
+    if request.path.startswith("/api/"):
+        if session.get("role") not in ("researcher", "admin"):
+            return jsonify({"error": "Researcher authentication required"}), 401
+        return jsonify({"error": "Research data collection disabled in this preview"}), 503
     if request.path == "/facilitator" and session.get("role") not in ("teacher", "facilitator", "researcher", "admin"):
         return redirect(url_for("login", next="/facilitator"))
+    if request.path == "/research" and session.get("role") not in ("researcher", "admin"):
+        return redirect(url_for("login", next="/research"))
     if request.path in ("/research", "/pilot-readiness", "/resources/water-smart-module-draft") or request.path.startswith("/api/") or request.path.startswith("/downloads/"):
         if session.get("role") not in ("researcher", "admin", "teacher", "facilitator"):
             if request.path.startswith("/api/"):
@@ -101,6 +109,7 @@ def security_headers(response):
 def login():
     if request.method == "GET":
         next_path = request.args.get("next", "/facilitator")
+        session.setdefault("csrf_token", secrets.token_urlsafe(32))
         if not re.fullmatch(r"/[A-Za-z0-9/_-]*", next_path) or next_path.startswith("//"):
             next_path = "/research"
         return """<!doctype html><html><meta charset=utf-8><title>Staff sign in</title><meta name=viewport content='width=device-width,initial-scale=1'><main style='max-width:28rem;margin:4rem auto;font:16px system-ui'><h1>Staff sign in</h1><p>Use the staff password configured by the administrator.</p><form method=post><label>Role <select name=role><option>teacher</option><option>facilitator</option><option>researcher</option><option>admin</option></select></label><p><label>Password <input type=password name=password required autocomplete=current-password></label></p><input type=hidden name=csrf value='""" + session.get("csrf_token", "") + "'><input type=hidden name=next value='" + next_path + "'><button>Sign in</button></form></main></html>"
@@ -112,7 +121,7 @@ def login():
         return "Too many sign-in attempts. Try again in five minutes.", 429
     role = request.form.get("role", "")
     configured = {"admin": os.environ.get("ARP_ADMIN_PASSWORD"), "researcher": os.environ.get("ARP_RESEARCHER_PASSWORD"), "teacher": os.environ.get("ARP_TEACHER_PASSWORD"), "facilitator": os.environ.get("ARP_FACILITATOR_PASSWORD")}.get(role)
-    if configured and hmac.compare_digest(request.form.get("password", ""), configured):
+    if configured and hmac.compare_digest(request.form.get("password", "").encode("utf-8"), configured.encode("utf-8")):
         attempts.clear()
         session.clear(); session["role"] = role; session["actor"] = role; session["csrf_token"] = secrets.token_urlsafe(32)
         target = request.form.get("next", "/research")
@@ -739,6 +748,8 @@ if __name__ == "__main__":
     print("=" * 60)
     print(" MGT590 Offline-First STEM Platform — Backend")
     print("=" * 60)
+    if config.MODE == "pilot":
+        raise SystemExit("Pilot mode is disabled until readiness and ethics gates are verified.")
     if config.MODE == "pilot" and not config.SECRET_KEY:
         raise SystemExit("ARP_SECRET_KEY must be set before starting in pilot mode")
     app_port = config.PORT
